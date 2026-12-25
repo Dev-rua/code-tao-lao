@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Flowers — Quà Tặng Hoa Số Riêng Tư</title>
+  <meta name="description" content="Hoa — quà tặng hoa số đẹp và riêng tư">
+  <meta name="color-scheme" content="light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ SCREEN 1: LOCK ============ -->
+    <div id="screen-lock" class="screen active">
+      <div class="lock-bg">
+        <!-- Animated meadow/cloudy background -->
+        <canvas id="meadow-canvas"></canvas>
+        <div class="lock-overlay"></div>
+      </div>
+
+      <div class="lock-content">
+        <div class="lock-top">
+          <div class="lock-icon-wrap">
+            <svg class="lock-icon" viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="lock-hint">Nhập mã PIN để mở</p>
+        </div>
+
+        <div class="pin-dots">
+          <span class="dot" id="dot-0"></span>
+          <span class="dot" id="dot-1"></span>
+          <span class="dot" id="dot-2"></span>
+          <span class="dot" id="dot-3"></span>
+        </div>
+
+        <div class="pin-error" id="pin-error">Mã PIN không đúng. Thử lại!</div>
+
+        <div class="numpad">
+          <button class="num-btn" data-n="1"><span>1</span></button>
+          <button class="num-btn" data-n="2"><span>2</span><sub>ABC</sub></button>
+          <button class="num-btn" data-n="3"><span>3</span><sub>DEF</sub></button>
+          <button class="num-btn" data-n="4"><span>4</span><sub>GHI</sub></button>
+          <button class="num-btn" data-n="5"><span>5</span><sub>JKL</sub></button>
+          <button class="num-btn" data-n="6"><span>6</span><sub>MNO</sub></button>
+          <button class="num-btn" data-n="7"><span>7</span><sub>PQRS</sub></button>
+          <button class="num-btn" data-n="8"><span>8</span><sub>TUV</sub></button>
+          <button class="num-btn" data-n="9"><span>9</span><sub>WXYZ</sub></button>
+          <div class="num-empty"></div>
+          <button class="num-btn" data-n="0"><span>0</span></button>
+          <button class="num-btn del-btn" id="del-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 12H9m0 0l4-4m-4 4l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 12h2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Floating petals -->
+      <div class="floating-petals" id="floating-petals"></div>
+    </div>
+
+    <!-- ============ SCREEN 2: INTRO ============ -->
+    <div id="screen-intro" class="screen">
+      <div class="intro-bg">
+        <canvas id="intro-canvas"></canvas>
+      </div>
+
+      <div class="intro-content">
+        <div class="intro-emoji-wrap">
+          <div class="intro-emoji" id="intro-emoji">🌸</div>
+        </div>
+        <h1 class="intro-title" id="intro-title">Có một điều bí mật<br>dành riêng cho bạn</h1>
+        <p class="intro-subtitle" id="intro-subtitle">Chạm để khám phá</p>
+        <div class="intro-pulse" id="intro-pulse"></div>
+      </div>
+
+      <!-- Particle rain -->
+      <canvas id="intro-particles" class="particle-canvas"></canvas>
+    </div>
+
+    <!-- ============ SCREEN 3: CARD / BOUQUET ============ -->
+    <div id="screen-card" class="screen">
+      <div class="card-bg">
+        <canvas id="card-bg-canvas"></canvas>
+      </div>
+
+      <!-- Confetti layer -->
+      <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+      <div class="card-container" id="card-container">
+        <!-- Bouquet canvas -->
+        <div class="bouquet-wrap" id="bouquet-wrap">
+          <canvas id="bouquet-canvas"></canvas>
+          <div class="bouquet-glow"></div>
+        </div>
+
+        <!-- Message card -->
+        <div class="message-card" id="message-card">
+          <div class="card-inner">
+            <div class="card-flowers-strip">
+              <span>🌹</span><span>🌸</span><span>🌿</span><span>🌹</span><span>🌸</span>
+            </div>
+            <p class="card-from">Từ người yêu thương bạn</p>
+            <h2 class="card-heading">Chúc mừng bạn<br>thật nhiều hạnh phúc</h2>
+            <p class="card-body">Bó hoa hồng hồng xinh đẹp này được gửi đến bạn với tất cả tình yêu thương và lời chúc tốt đẹp nhất. Mong bạn luôn mỉm cười rạng rỡ như những đoá hoa này nhé! 🌸</p>
+            <div class="card-divider">
+              <span>✦</span>
+            </div>
+            <p class="card-signature">Mãi yêu bạn ♥</p>
+            <div class="card-flowers-strip bottom">
+              <span>🌿</span><span>🌸</span><span>🌹</span><span>🌸</span><span>🌿</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo strip -->
+        <div class="photo-strip" id="photo-strip">
+          <div class="photo-label">📸 Khoảnh khắc của chúng ta</div>
+          <div class="photos-scroll">
+            <div class="photo-frame ph1"></div>
+            <div class="photo-frame ph2"></div>
+            <div class="photo-frame ph3"></div>
+            <div class="photo-frame ph4"></div>
+            <div class="photo-frame ph5"></div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <p class="footer-text">🌸 flowerisblooming.com</p>
+          <a href="#" class="footer-cta" id="replay-btn">Xem lại từ đầu ↺</a>
+        </div>
+      </div>
+
+      <!-- Floating blooms decoration -->
+      <div class="bloom-particles" id="bloom-particles"></div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

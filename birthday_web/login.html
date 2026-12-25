@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mở khóa quà sinh nhật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <main class="card" id="loginCard">
+    <div class="avatar-frame">
+      <img
+        src="your-image.png"
+        alt="Ảnh đại diện"
+        onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+      />
+      <div class="avatar-fallback" hidden aria-hidden="true">🎂</div>
+    </div>
+
+    <h1 class="title">Nhập mật mã đặc biệt</h1>
+    <p class="subtitle">Gợi ý: Ngày tháng năm sinh (8 chữ số)</p>
+
+    <div class="pin-display-wrapper">
+      <label for="password" class="sr-only">Mật khẩu ngày sinh</label>
+      <input
+        type="password"
+        id="password"
+        maxlength="8"
+        inputmode="numeric"
+        autocomplete="off"
+        readonly
+        aria-describedby="error"
+      />
+      <div class="pin-slots" id="pinSlots" aria-hidden="true"></div>
+      <button
+        type="button"
+        class="toggle-visibility"
+        id="toggleBtn"
+        aria-label="Hiện mật khẩu"
+        aria-pressed="false"
+      >
+        ♡
+      </button>
+    </div>
+
+    <p id="error" class="error-message" role="alert" aria-live="polite"></p>
+
+    <div class="keypad" id="keypad" role="group" aria-label="Bàn phím số">
+      <button type="button" data-num="1">1</button>
+      <button type="button" data-num="2">2</button>
+      <button type="button" data-num="3">3</button>
+      <button type="button" data-num="4">4</button>
+      <button type="button" data-num="5">5</button>
+      <button type="button" data-num="6">6</button>
+      <button type="button" data-num="7">7</button>
+      <button type="button" data-num="8">8</button>
+      <button type="button" data-num="9">9</button>
+      <button type="button" class="btn-del" data-action="delete" aria-label="Xóa một số">⌫</button>
+      <button type="button" data-num="0">0</button>
+      <button type="button" class="btn-enter" data-action="submit" aria-label="Xác nhận mật khẩu">✓</button>
+    </div>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

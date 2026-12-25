@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Matrix Love Firework</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: black;
+      height: 100%;
+      font-family: sans-serif;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .controls {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .controls label {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+   .particle {
+  position: absolute;
+  font-size: 40px; /* Larger than 18px background */
+  font-weight: bold;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: explode 1s ease-out forwards;
+  z-index: 2;
+}
+
+
+    @keyframes explode {
+      to {
+        transform: translate(var(--dx), var(--dy)) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- UI Control Panel -->
+<div class="controls">
+  <label for="speed">Velocidad:</label>
+  <input type="range" id="speed" min="10" max="200" value="50">
+  
+  <label for="color">Color:</label>
+  <input type="color" id="color" value="#ff69b4">
+  
+  <label>Text: <input type="text" id="text" value="My Love"></label>
+</div>
+
+<canvas id="matrixCanvas"></canvas>
+
+<script>
+  const canvas = document.getElementById("matrixCanvas");
+  const ctx = canvas.getContext("2d");
+
+  let colorPicker = document.getElementById("color");
+  let speedSlider = document.getElementById("speed");
+  let textSelect = document.getElementById("text");
+
+  // Canvas size
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let fontSize = 18;
+  let columns = Math.floor(canvas.width / fontSize);
+  let drops = Array(columns).fill(0);
+  let text = textSelect.value;
+  let interval = Number(speedSlider.value);
+
+  function drawMatrix() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = colorPicker.value;
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+
+      drops[i]++;
+    }
+  }
+
+  let matrixInterval = setInterval(drawMatrix, interval);
+
+  // Listen to control changes
+  speedSlider.addEventListener("input", () => {
+    clearInterval(matrixInterval);
+    interval = Number(speedSlider.value);
+    matrixInterval = setInterval(drawMatrix, interval);
+  });
+
+  textSelect.addEventListener("change", () => {
+    text = textSelect.value;
+  });
+
+  // Firework
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function createParticle(x, y) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+    particle.textContent = text;
+    particle.style.left = x + "px";
+    particle.style.top = y + "px";
+
+    const angle = Math.random() * 2 * Math.PI;
+    const radius = random(30, 100);
+    const dx = Math.cos(angle) * radius + "px";
+    const dy = Math.sin(angle) * radius + "px";
+
+    particle.style.setProperty("--dx", dx);
+    particle.style.setProperty("--dy", dy);
+    particle.style.color = colorPicker.value;
+
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 1000);
+  }
+
+  document.addEventListener("click", (e) => {
+    for (let i = 0; i < 20; i++) {
+      createParticle(e.clientX, e.clientY);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    columns = Math.floor(canvas.width / fontSize);
+    drops = Array(columns).fill(0);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday To Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="birthday.css" />
+</head>
+<body>
+  <header class="hero-header">
+    <h1 class="text-overlay">
+      Happy Birthday
+      <span class="sub-text">to Me!</span>
+    </h1>
+    <p class="wish-hint" id="wishHint">Chạm vào ngọn nến để ước &amp; thổi nến ✨</p>
+  </header>
+
+  <main class="cake-wrapper">
+    <div class="cake-container">
+      <div class="layer layer-bottom">
+        <div class="cake-body"></div>
+        <div class="cream-drop"></div>
+        <div class="icing">
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+        </div>
+      </div>
+
+      <div class="layer layer-middle">
+        <div class="cake-body"></div>
+        <div class="cream-drop"></div>
+        <div class="icing">
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+        </div>
+      </div>
+
+      <div class="layer layer-top">
+        <div class="cake-body"></div>
+        <div class="cream-drop"></div>
+        <div class="icing">
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+        </div>
+
+        <button
+          type="button"
+          class="candle"
+          id="candleBtn"
+          aria-label="Thổi tắt nến sinh nhật"
+        >
+          <span class="flame" aria-hidden="true"></span>
+          <span class="smoke" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="cake-stand" aria-hidden="true">
+      <div class="stand-plate"></div>
+      <div class="stand-pedestal"></div>
+      <div class="stand-base"></div>
+    </div>
+    <div class="shadow" aria-hidden="true"></div>
+  </main>
+
+  <button
+    type="button"
+    class="replay-btn"
+    id="replayBtn"
+    aria-label="Phát lại hiệu ứng bánh sinh nhật"
+    title="Phát lại"
+  >
+    ↻
+  </button>
+
+  <div
+    class="zoom-overlay"
+    id="zoomOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Xem ảnh phóng to"
+    hidden
+  >
+    <button type="button" class="zoom-close" id="zoomCloseBtn" aria-label="Đóng ảnh">×</button>
+    <img class="zoom-image" id="zoomImage" alt="Kỷ niệm sinh nhật" />
+  </div>
+
+  <script src="birthday.js"></script>
+</body>
+</html>

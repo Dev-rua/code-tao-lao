@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+ <title>ANH YEU EM</title>
+ <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Trang Intro Đón Chào Đêm Rằm & Phong Bì Thư (Công Tắc Ẩn Bật Nhạc) -->
+  <div id="intro-screen">
+    <!-- Canvas Bánh Trung Thu Phun Trào -->
+    <canvas id="mooncake-canvas"></canvas>
+
+    <div class="intro-container">
+      <div class="intro-envelope-box" id="intro-envelope" title="Nhấn vào Thư để mở">
+        <div class="envelope-glow"></div>
+        <img src="./envelope.png" alt="Phong Bì Thư" class="envelope-img" id="envelope-img">
+        <div class="envelope-sparkle s1">✦</div>
+        <div class="envelope-sparkle s2">✨</div>
+        <div class="envelope-sparkle s3">✦</div>
+      </div>
+      <p class="intro-text" id="intro-hint-text">Nhấn vào Thư đi người đẹpp</p>
+    </div>
+
+    <!-- Lá Thư Chui Ra Từ Phong Bì -->
+    <div id="letter-card" class="letter-card hidden">
+      <button class="letter-close-btn" id="letter-close-x" title="Đóng thư">×</button>
+      <div class="letter-inner-border">
+        <div class="letter-subtitle">Gửi người anh thương</div>
+        <h2 class="letter-title">Tâm thư đêm Trung Thu</h2>
+        <p class="letter-body" id="letter-body">
+          <span id="typewriter-text"></span><span class="typewriter-cursor" id="typewriter-cursor">|</span>
+        </p>
+        <p class="letter-highlight letter-reveal-item" id="letter-highlight">Thương em thật nhiều</p>
+        <div class="letter-heart letter-reveal-item" id="letter-heart">♡</div>
+        <button class="letter-action-btn letter-reveal-item" id="letter-open-btn">Bấm vào đây để mở tiếp →</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="app">
+   <div id="scene-container"></div>
+   <canvas id="particle-canvas"></canvas>
+   <button id="sound-btn" title="Tắt âm nhạc">🔊</button>
+    <!-- Nhạc nền tùy chỉnh: Đặt file nhạc vào thư mục gốc với tên nhac.mp3 hoặc music.mp3 -->
+    <audio id="bgm-audio" src="./nhac.mp3" loop preload="auto"></audio>
+ </main>
+  <!-- Photo Modal: Khung Ảnh "Thông Điệp Trăng Rằm" Chuẩn Theo Ảnh Mẫu -->
+  <div id="photo-modal" class="modal-overlay hidden">
+    <div class="photo-card-wrapper" onclick="event.stopPropagation()">
+      <!-- 4 Dấu góc vàng kim ở khung ngoài -->
+      <div class="card-corner corner-tl"></div>
+      <div class="card-corner corner-tr"></div>
+      <div class="card-corner corner-bl"></div>
+      <div class="card-corner corner-br"></div>
+
+      <!-- Nút đóng tròn màu vàng cam ở góc trên phải -->
+      <button class="card-close-btn" id="photo-close-x" title="Đóng">✕</button>
+
+      <!-- Tiêu đề màu vàng kim ở trên -->
+      <div class="card-header-title">
+        <span class="title-sparkle">✦</span>
+        <span class="title-text">THÔNG ĐIỆP TRĂNG RẰM</span>
+        <span class="title-sparkle">✦</span>
+      </div>
+
+      <!-- Tấm thiệp kem ngà bên trong -->
+      <div class="card-inner-sheet">
+        <!-- Dấu ấn trăng mờ ở góc trên phải -->
+        <div class="sheet-moon-stamp"></div>
+
+        <!-- Họa tiết hoa đào trên ảnh: ✦ 🌸 ✦ -->
+        <div class="sheet-ornament top-ornament">
+          <span class="ornament-dot">✦</span>
+          <span class="ornament-flower">🌸</span>
+          <span class="ornament-dot">✦</span>
+        </div>
+
+        <!-- Khung ảnh chính bo góc mềm mại -->
+        <div class="sheet-photo-box">
+          <img id="photo-img" alt="Ảnh Kỷ Niệm">
+        </div>
+
+        <!-- Họa tiết hoa đào dưới ảnh: ✦ 🌸 ✦ -->
+        <div class="sheet-ornament bottom-ornament">
+          <span class="ornament-dot">✦</span>
+          <span class="ornament-flower">🌸</span>
+          <span class="ornament-dot">✦</span>
+        </div>
+      </div>
+    </div>
+  </div>
+ <!-- Scroll Modal (Chỉ hiện liễn đỏ lời chúc như ảnh mẫu) -->
+ <div id="scroll-modal" class="modal-overlay hidden">
+   <div class="scroll-modal-content" onclick="event.stopPropagation()">
+     <button class="modal-close-btn" id="scroll-close-x">×</button>
+     <div class="scroll-scroll-frame">
+       <img id="scroll-img" alt="Lời Chúc">
+     </div>
+   </div>
+ </div>
+ <script type="importmap">
+ {
+   "imports": {
+     "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+     "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+   }
+ }
+ </script>
+ <script type="module" src="app.js"></script>
+</body>
+</html>
+
+
